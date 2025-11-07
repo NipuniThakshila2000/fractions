@@ -1,0 +1,581 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fractions Made Easy</title>
+  <style>
+    :root {
+      --sand: #fff9f2;
+      --card: #fffefc;
+      --sunrise: #ffb347;
+      --sunset: #ff6f3c;
+      --sky: #5fb0ff;
+      --navy: #13264f;
+      --berry: #c773ff;
+      --leaf: #00c39a;
+      --ink: #1e1a26;
+      --shadow: rgba(16, 21, 53, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(95, 176, 255, 0.45), transparent 45%),
+        radial-gradient(circle at 80% 0%, rgba(255, 111, 60, 0.4), transparent 50%),
+        radial-gradient(circle at 85% 60%, rgba(199, 115, 255, 0.35), transparent 45%),
+        linear-gradient(120deg, #fff9f3, #f3f6ff 60%, #fdeaff);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: clamp(2rem, 5vw, 3rem) 1.2rem 1.6rem;
+    }
+
+    .logo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--navy);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      margin-bottom: 0.8rem;
+    }
+
+    header h1 {
+      font-size: clamp(2.5rem, 4vw, 3.4rem);
+      color: var(--sunset);
+      letter-spacing: -0.7px;
+    }
+
+    header p {
+      max-width: 680px;
+      margin: 0.75rem auto 0;
+      font-size: 1.05rem;
+      color: rgba(30, 26, 38, 0.82);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 clamp(0.8rem, 4.2vw, 2.4rem) 2.6rem;
+    }
+
+    .stage-shell {
+      border-radius: 34px;
+      padding: clamp(0.9rem, 2.6vw, 1.6rem) 0 clamp(1.2rem, 3vw, 2rem);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 30px 70px rgba(18, 23, 46, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rail {
+      position: absolute;
+      left: clamp(0.85rem, 3.3vw, 1.6rem);
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--sunrise), var(--sky), var(--berry));
+      box-shadow: 0 0 18px rgba(255, 111, 60, 0.35);
+    }
+
+    .scroll-sequence {
+      position: relative;
+      padding-left: clamp(1.7rem, 4vw, 2.6rem);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(0.6rem, 2vw, 1rem);
+    }
+
+    .story-block {
+      position: relative;
+      min-height: clamp(38vh, 48vw, 45vh);
+      display: flex;
+      align-items: center;
+    }
+
+    .story-pin {
+      position: absolute;
+      left: calc(clamp(0.85rem, 3.3vw, 1.6rem) - 12px);
+      top: 45%;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff 12%, var(--sunset) 70%);
+      border: 4px solid #fff;
+      box-shadow: 0 9px 20px rgba(255, 111, 60, 0.4);
+    }
+
+    .story-card {
+      position: sticky;
+      top: clamp(3vh, 4vw, 4vh);
+      width: min(100%, 960px);
+      margin: 0 auto;
+      padding: clamp(1.3rem, 3vw, 2.2rem);
+      border-radius: 30px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 18px 48px var(--shadow);
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .story-card.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    body.scroll-reveal .story-card {
+      transform: translateY(30px) scale(0.985);
+      opacity: 0;
+    }
+
+    body.scroll-reveal .story-card.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .story-card h2 {
+      font-size: clamp(1.35rem, 2.7vw, 2rem);
+      color: var(--navy);
+      margin-bottom: 0.55rem;
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .story-card h2::before {
+      content: "";
+      width: 30px;
+      height: 30px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--sunrise), var(--leaf));
+      opacity: 0.25;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.1rem;
+    }
+
+    ul li::marker {
+      color: var(--sunset);
+    }
+
+    .highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(95, 176, 255, 0.2);
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .practice-list {
+      list-style: none;
+      counter-reset: step;
+      padding-left: 0;
+    }
+
+    .practice-list li {
+      counter-increment: step;
+      padding-left: 2rem;
+      margin-bottom: 0.35rem;
+      position: relative;
+    }
+
+    .practice-list li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1.3rem;
+      height: 1.3rem;
+      border-radius: 50%;
+      background: var(--sky);
+      color: #fff;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    .image-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.84));
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .image-card h3 {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sunrise);
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      display: inline-flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .image-card h3::before {
+      content: "?";
+      color: var(--berry);
+    }
+
+    .fraction-art {
+      width: 100%;
+      min-height: clamp(220px, 30vw, 320px);
+      border-radius: 26px;
+      background: #fff;
+      box-shadow: inset 0 0 0 2px rgba(27, 56, 212, 0.08);
+      display: block;
+    }
+
+    .video-card video {
+      width: 100%;
+      border-radius: 24px;
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      margin-top: 0.8rem;
+      min-height: clamp(230px, 35vw, 340px);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.32);
+    }
+
+    @media (max-width: 768px) {
+      .story-block {
+        min-height: auto;
+      }
+
+      .story-card {
+        padding: 1.2rem;
+        top: 2vh;
+      }
+
+      .rail {
+        left: 0.75rem;
+      }
+
+      .story-pin {
+        left: -0.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-chip">Fractions Classroom</div>
+    <h1>Fractions Made Easy</h1>
+    <p>Scroll to see one idea at a timeÃ¢â‚¬â€text lesson, visual example, and finally your classroom video.</p>
+  </header>
+
+  <main>
+    <div class="stage-shell">
+      <section class="scroll-sequence" aria-label="Fraction lessons with visuals">
+        <span class="rail" aria-hidden="true"></span>
+
+        <div class="story-block">
+          <span class="story-pin" aria-hidden="true"></span>
+          <article class="story-card">
+            <h2>What is a Fraction?</h2>
+            <p>A fraction shows a fair share of a whole when pieces are equal.</p>
+            <ul>
+              <li><strong>Numerator</strong> (top) ? pieces you have.</li>
+              <li><strong>Denominator</strong> (bottom) ? equal parts in the whole.</li>
+            </ul>
+            <p class="highlight">Example: <strong>3/4</strong> = 3 of 4 equal pieces.</p>
+          </article>
+        </div>
+
+        <div class="story-block">
+          <span class="story-pin" aria-hidden="true"></span>
+          <article class="story-card">
+            <h2>Think of Pizza</h2>
+            <ul>
+              <li>1 slice of 8 ? <strong>1/8</strong></li>
+              <li>3 slices ? <strong>3/8</strong></li>
+              <li>All 8 slices ? <strong>8/8</strong> = 1</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="story-block">
+          <span class="story-pin" aria-hidden="true"></span>
+          <article class="story-card">
+            <h2>How to Say It</h2>
+            <ul>
+              <li><strong>1/2</strong> ? Ã¢â‚¬Å“one halfÃ¢â‚¬Â</li>
+              <li><strong>1/3</strong> ? Ã¢â‚¬Å“one thirdÃ¢â‚¬Â</li>
+              <li><strong>2/5</strong> ? Ã¢â‚¬Å“two fifthsÃ¢â‚¬Â</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="story-block">
+          <span class="story-pin" aria-hidden="true"></span>
+          <article class="story-card">
+            <h2>Equivalent Fractions</h2>
+            <p><strong>1/2 = 2/4 = 3/6</strong></p>
+            <p class="highlight">Multiply or divide both numbers by the same amount.</p>
+          </article>
+        </div>
+
+        <div class="story-block">
+          <span class="story-pin" aria-hidden="true"></span>
+          <article class="story-card">
+            <h2>Simplifying</h2>
+            <ul>
+              <li><strong>4/8</strong> ÃƒÂ·4 ? <strong>1/2</strong></li>
+              <li><strong>6/9</strong> ÃƒÂ·3 ? <strong>2/3</strong></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="story-block">
+          <span class="story-pin" aria-hidden="true"></span>
+          <article class="story-card">
+            <h2>Comparing</h2>
+            <ul>
+              <li>Same denominator ? bigger numerator wins.</li>
+              <li>Same numerator ? smaller denominator wins.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="story-block">
+          <span class="story-pin" aria-hidden="true"></span>
+          <article class="story-card">
+            <h2>Adding &amp; Subtracting</h2>
+            <p>Only add/subtract when denominators match.</p>
+            <ul>
+              <li><strong>2/8 + 3/8 = 5/8</strong></li>
+              <li><strong>7/10 - 2/10 = 5/10</strong> ? <strong>1/2</strong></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="story-block">
+          <span class="story-pin" aria-hidden="true"></span>
+          <article class="story-card">
+            <h2>Mixed vs. Improper</h2>
+            <p>Mixed = whole number + fraction (e.g., 1 3/4).</p>
+            <p>Improper = numerator larger (e.g., 7/4 = 1 3/4).</p>
+          </article>
+        </div>
+
+        <div class="story-block">
+          <span class="story-pin" aria-hidden="true"></span>
+          <article class="story-card">
+            <h2>Number Line</h2>
+            <p>Fractions live between whole numbers. 1/2 is halfway between 0 and 1.</p>
+          </article>
+        </div>
+
+        <div class="story-block">
+          <span class="story-pin" aria-hidden="true"></span>
+          <article class="story-card">
+            <h2>Quick Check</h2>
+            <ol class="practice-list">
+              <li>2/3 or 2/5?</li>
+              <li>Simplify 6/8</li>
+              <li>Add 1/6 + 2/6</li>
+              <li>9/4 as a mixed number</li>
+            </ol>
+            <p><strong>Answers:</strong> 2/3 Ã‚Â· 3/4 Ã‚Â· 1/2 Ã‚Â· 2 1/4</p>
+          </article>
+        </div>
+
+        <div class="story-block">
+          <span class="story-pin" aria-hidden="true"></span>
+          <article class="story-card image-card">
+            <h3>Halves Circle</h3>
+            <svg class="fraction-art" viewBox="0 0 220 180" role="img" aria-label="Circle split into halves with one shaded">
+              <circle cx="110" cy="90" r="70" fill="#ffe6cf" stroke="#ffc195" stroke-width="6" />
+              <path d="M110 20 A70 70 0 0 1 110 160 Z" fill="#ffb347" />
+              <text x="110" y="170" text-anchor="middle" font-size="26" fill="#ff6f3c" font-weight="700">1/2 shaded</text>
+            </svg>
+          </article>
+        </div>
+
+        <div class="story-block">
+          <span class="story-pin" aria-hidden="true"></span>
+          <article class="story-card image-card">
+            <h3>Pizza Thirds</h3>
+            <svg class="fraction-art" viewBox="0 0 220 180" role="img" aria-label="Pizza cut into thirds with one slice highlighted">
+              <circle cx="110" cy="90" r="60" fill="#ffd8b6" stroke="#f49d4c" stroke-width="5" />
+              <path d="M110 30 A60 60 0 0 1 161 60 L110 90 Z" fill="#ff6f3c" />
+              <path d="M110 30 A60 60 0 0 0 59 60 L110 90 Z" fill="#ffb347" />
+              <text x="110" y="160" text-anchor="middle" font-size="26" fill="#1b3cd4" font-weight="700">1/3 eaten</text>
+            </svg>
+          </article>
+        </div>
+
+        <div class="story-block">
+          <span class="story-pin" aria-hidden="true"></span>
+          <article class="story-card image-card">
+            <h3>Quarter Grid</h3>
+            <svg class="fraction-art" viewBox="0 0 220 180" role="img" aria-label="Rectangle showing one quarter shaded">
+              <rect x="35" y="40" width="150" height="100" rx="24" fill="#fff" stroke="#d7ddfc" stroke-width="4" />
+              <line x1="110" y1="40" x2="110" y2="140" stroke="#d7ddfc" stroke-width="4" />
+              <line x1="35" y1="90" x2="185" y2="90" stroke="#d7ddfc" stroke-width="4" />
+              <rect x="35" y="40" width="75" height="50" fill="#5fb0ff" />
+              <text x="110" y="165" text-anchor="middle" font-size="26" fill="#15264f" font-weight="700">1/4 left</text>
+            </svg>
+          </article>
+        </div>
+
+        <div class="story-block">
+          <span class="story-pin" aria-hidden="true"></span>
+          <article class="story-card image-card">
+            <h3>Measuring Cup</h3>
+            <svg class="fraction-art" viewBox="0 0 160 140" role="img" aria-label="Cup showing three quarters full">
+              <rect x="20" y="10" width="120" height="120" rx="22" fill="#f7fbff" stroke="#5fb0ff" stroke-width="3" />
+              <line x1="20" y1="42" x2="140" y2="42" stroke="#9cc9ff" stroke-width="1.5" stroke-dasharray="5 5" />
+              <line x1="20" y1="74" x2="140" y2="74" stroke="#9cc9ff" stroke-width="1.5" stroke-dasharray="5 5" />
+              <line x1="20" y1="106" x2="140" y2="106" stroke="#9cc9ff" stroke-width="1.5" stroke-dasharray="5 5" />
+              <rect x="20" y="74" width="120" height="56" rx="18" fill="#ffd9b3" />
+              <rect x="20" y="42" width="120" height="32" rx="18" fill="#ffb347" opacity="0.85" />
+              <text x="12" y="109" text-anchor="end" font-size="9" fill="#1e1a26">1/4</text>
+              <text x="12" y="77" text-anchor="end" font-size="9" fill="#1e1a26">2/4</text>
+              <text x="12" y="45" text-anchor="end" font-size="9" fill="#1e1a26">3/4</text>
+              <text x="80" y="132" text-anchor="middle" font-size="14" fill="#ff6f3c" font-weight="700">3/4 cup</text>
+            </svg>
+          </article>
+        </div>
+
+        <div class="story-block">
+          <span class="story-pin" aria-hidden="true"></span>
+          <article class="story-card image-card">
+            <h3>Fraction Ladder</h3>
+            <svg class="fraction-art" viewBox="0 0 160 150" role="img" aria-label="Bars showing one-half equals two-fourths equals three-sixths">
+              <g>
+                <rect x="15" y="18" width="130" height="24" rx="9" fill="#fff4e5" />
+                <rect x="15" y="18" width="65" height="24" rx="9" fill="#ffb347" />
+                <text x="150" y="35" text-anchor="end" font-size="13" fill="#ff6f3c" font-weight="700">1/2</text>
+              </g>
+              <g>
+                <rect x="15" y="65" width="130" height="24" rx="9" fill="#e7f1ff" />
+                <rect x="15" y="65" width="32.5" height="24" rx="9" fill="#5fb0ff" />
+                <rect x="47.5" y="65" width="32.5" height="24" rx="9" fill="#5fb0ff" />
+                <text x="150" y="82" text-anchor="end" font-size="13" fill="#2a63c6" font-weight="700">2/4</text>
+              </g>
+              <g>
+                <rect x="15" y="112" width="130" height="24" rx="9" fill="#ffe8ec" />
+                <rect x="15" y="112" width="21.6" height="24" rx="9" fill="#ff6f92" />
+                <rect x="36.6" y="112" width="21.6" height="24" rx="9" fill="#ff6f92" />
+                <rect x="58.2" y="112" width="21.6" height="24" rx="9" fill="#ff6f92" />
+                <text x="150" y="129" text-anchor="end" font-size="13" fill="#c34262" font-weight="700">3/6</text>
+              </g>
+              <text x="80" y="145" text-anchor="middle" font-size="12" fill="#13264f">Same shaded area each time</text>
+            </svg>
+          </article>
+        </div>
+
+        <div class="story-block">
+          <span class="story-pin" aria-hidden="true"></span>
+          <article class="story-card image-card video-card">
+            <h3>Classroom Video</h3>
+            <p>Wrap up with a real-world example.</p>
+            <video controls preload="metadata" playsinline>
+              <source src="images/what-is-a-fraction.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </article>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var doc = document;
+      var body = doc.body;
+      var blocks = Array.prototype.slice.call(doc.querySelectorAll('.story-block'));
+      if (!blocks.length) return;
+
+      var cards = blocks.map(function (block) {
+        return block.querySelector('.story-card');
+      }).filter(function (card) {
+        return !!card;
+      });
+
+      if (!cards.length) return;
+
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var setActive = function (card) {
+        cards.forEach(function (item) {
+          item.classList.toggle('active', item === card);
+        });
+      };
+
+      if (!('IntersectionObserver' in window) || prefersReducedMotion) {
+        cards.forEach(function (card) {
+          card.classList.add('active');
+        });
+        return;
+      }
+
+      body.classList.add('scroll-reveal');
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var card = entry.target.querySelector('.story-card');
+            if (card) {
+              setActive(card);
+            }
+          }
+        });
+      }, {
+        threshold: 0.45,
+        rootMargin: '0px 0px -10% 0px'
+      });
+
+      blocks.forEach(function (block) {
+        observer.observe(block);
+      });
+
+      var pickInitial = function () {
+        var targetCard = cards[0];
+        for (var i = 0; i < blocks.length; i++) {
+          var rect = blocks[i].getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.65 && rect.bottom > window.innerHeight * 0.35) {
+            var candidate = blocks[i].querySelector('.story-card');
+            if (candidate) {
+              targetCard = candidate;
+            }
+            break;
+          }
+        }
+        setActive(targetCard);
+      };
+
+      pickInitial();
+      window.addEventListener('load', pickInitial);
+    })();
+  </script>
+</body>
+</html>
+
+
